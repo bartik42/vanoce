@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veselé Vánoce!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #151515;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+
+    .stromek {
+      font-size: 90px;
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 30px 0;
+      font-size: clamp(32px, 8vw, 46px);
+      color: #ff4d4d;
+      text-shadow: 0 0 12px #ff4d4d;
+    }
+
+    p {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      color: #ffffff;
+      background: #15803d;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a9a4a;
+    }
+
+    #zprava {
+      min-height: 28px;
+      color: #ffd166;
+    }
+  </style>
+</head>
+<body>
+  <div class="stromek">🎄</div>
+
+  <h1>Veselé Vánoce!</h1>
+
+  <p>Vítej na vánočním webu! 🎅</p>
+  <p>Ho ho ho! 🎁</p>
+
+  <button type="button" id="tlacitko">Klikni na mě!</button>
+
+  <p id="zprava" aria-live="polite"></p>
+
+  <script>
+    // Zprávy, které se střídají po kliknutí na tlačítko
+    var zpravy = [
+      "🎁 Ježíšek ti nese dárek!",
+      "❄️ Venku začíná sněžit!",
+      "🍪 Cukroví je hotové!",
+      "⭐ Šťastné a veselé!",
+      "🔔 Zvoneček už zvoní!"
+    ];
+    var poradi = 0;
+
+    document.getElementById("tlacitko").addEventListener("click", function () {
+      document.getElementById("zprava").textContent = zpravy[poradi];
+      poradi = (poradi + 1) % zpravy.length;
+    });
+  </script>
+</body>
+</html>
